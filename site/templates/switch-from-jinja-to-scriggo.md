@@ -549,41 +549,39 @@ Both the _blocks_ and the _macros_ of Jinja can be implemented in Scriggo using 
 
 For example, consider this template file in Jinja that extends another file:
 
-```jinja
-{% extends "base.html" %}
+<pre><code class="language-jinja">{% extends &quot;base.html&quot; %}
 {% block title %}Index{% endblock %}
 {% block head %}
     {{ super() }}
-    <style type="text/css">
+    &lt;style type=&quot;text/css&quot;&gt;
         .important { color: #336699; }
-    </style>
+    &lt;/style&gt;
 {% endblock %}
 {% block content %}
-    <h1>Index</h1>
-    <p class="important">
+    &lt;h1&gt;Index&lt;/h1&gt;
+    &lt;p class=&quot;important&quot;&gt;
       Welcome to my awesome homepage.
-    </p>
+    &lt;/p&gt;
 {% endblock %}
-```
+</code></pre>
 
 In Scriggo it becomes:
 
-```scriggo
-{% extends "base.html" %}
+<pre><code class="language-scriggo">{% extends &quot;base.html&quot; %}
 {% macro Title %}Index{% end macro %}
 {% macro Head(super macro()) %}
     {{ super() }}
-    <style type="text/css">
+    &lt;style type=&quot;text/css&quot;&gt;
         .important { color: #336699; }
-    </style>
+    &lt;/style&gt;
 {% end macro %}
 {% macro Content() %}
-    <h1>Index</h1>
-    <p class="important">
+    &lt;h1&gt;Index&lt;/h1&gt;
+    &lt;p class=&quot;important&quot;&gt;
       Welcome to my awesome homepage.
-    </p>
+    &lt;/p&gt;
 {% end macro %}
-```
+</code></pre>
 
 Macros in Scriggo, just like macros in Jinja, can accept parameters.
 

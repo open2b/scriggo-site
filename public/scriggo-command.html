@@ -22,7 +22,7 @@
 <body>
 <nav class="top">
     <a class="logo" href="/"><img src="/images/scriggo.svg" width="107" alt="Scriggo" title="Scriggo"></a>
-    <a class="version" href="https://github.com/open2b/scriggo/releases">v0.61.1</a>
+    <a class="version" href="https://github.com/open2b/scriggo/releases">v0.62.1</a>
     <ul>
         <li><a href="/news">News</a></li>
         <li><a href="/what-is-scriggo" class="selected">Documentation</a></li>
@@ -120,7 +120,7 @@
 </code></pre>
 <p>then test if <code>scriggo</code> can be executed:</p>
 <pre><code class="language-shell">$ scriggo version
-scriggo version v0.61.1 (go1.26.1)
+scriggo version v0.62.1 (go1.27.4)
 </code></pre>
 <p>If the <code>scriggo</code> command is not found, you should add the directory where the command has been installed to your <code>PATH</code>.</p>
 <p><code>go</code> installs the <code>scriggo</code> command in the directory named by the <code>GOBIN</code> environment variable. If it is not set it
@@ -150,8 +150,9 @@ paths are relative to the directory of the executed file.</p>
 <p>The <code>-o</code> flag writes the resulting code to the named output file or directory.</p>
 <p>The <code>-root</code> flag sets the root directory to named directory instead of the file's directory.</p>
 <p>The <code>-const</code> flag runs the template file with a global constant with the given name and value. name should be a Go
-identifier and value should be a string literal, a number literal, true or false. There can be multiple <code>name=value</code>
-pairs.</p>
+identifier and value should be a string literal, a number literal, true or false. Multiple <code>name=value</code> pairs can be
+passed in a single <code>-const</code> flag, separated by spaces, or by repeating the <code>-const</code> flag. If the same name is given more
+than once, the last value is used.</p>
 <p>The <code>-format</code> flag forces render to use the named file format.</p>
 <p>The <code>-metrics</code> flag prints metrics about execution time.</p>
 <p>The <code>-S</code> flag prints the assembly code of the executed file and n determines the maximum length, in runes, of
@@ -164,6 +165,8 @@ n &lt; 0: all text
 <pre><code class="language-shell">$ scriggo run index.html
 </code></pre>
 <pre><code class="language-shell">$ scriggo run -const 'version=1.12 title=&quot;The ancient art of tea&quot;' index.md
+</code></pre>
+<pre><code class="language-shell">$ scriggo run -const version=1.12 -const published=true index.md
 </code></pre>
 <pre><code class="language-shell">$ scriggo run -root . docs/article.html
 </code></pre>
@@ -210,14 +213,17 @@ reloads in the browser.</p>
 <pre><code>-http [host][:port]   listen address (default &quot;localhost:8080&quot;)
 </code></pre>
 <p>The <code>-const</code> flag serves the template with a global constant with the given name and value. <code>name</code> should be a Go
-identifier and <code>value</code> should be a string literal, a number literal, <code>true</code> or <code>false</code>. There can be multiple
-<code>name=value</code> pairs.</p>
+identifier and <code>value</code> should be a string literal, a number literal, <code>true</code> or <code>false</code>. Multiple <code>name=value</code> pairs
+can be passed in a single <code>-const</code> flag, separated by spaces, or by repeating the <code>-const</code> flag. If the same name is
+given more than once, the last value is used.</p>
 <h3 id="examples-1">Examples</h3>
 <pre><code class="language-shell">$ scriggo serve
 </code></pre>
 <pre><code class="language-shell">$ scriggo serve -http example.com:80
 </code></pre>
 <pre><code class="language-shell">$ scriggo serve -const 'version=1.12 title=&quot;The ancient art of tea&quot;' -http example.com
+</code></pre>
+<pre><code class="language-shell">$ scriggo serve -const version=1.12 -const published=true
 </code></pre>
 <h2 id="build-a-template">Build a template</h2>
 <p>The Scriggo Build command processes the template rooted at the current directory and writes the generated files to the
@@ -251,8 +257,9 @@ string or a fragment, are left unchanged. For example:</p>
 <p>builds the template and also generates the Markdown files. In these files, relative link destinations are rewritten as
 absolute ones; for example, the URL <code>api/authentication.html</code> becomes <code>https://example.com/api/authentication.html</code>.</p>
 <p>The <code>-const</code> flag builds the template with a global constant with the given name and value. <code>name</code> should be a Go
-identifier and <code>value</code> should be a string literal, a number literal, <code>true</code> or <code>false</code>. There can be multiple
-<code>name=value</code> pairs.</p>
+identifier and <code>value</code> should be a string literal, a number literal, <code>true</code> or <code>false</code>. Multiple <code>name=value</code> pairs
+can be passed in a single <code>-const</code> flag, separated by spaces, or by repeating the <code>-const</code> flag. If the same name is
+given more than once, the last value is used.</p>
 <p>The <code>-o</code> flag allows specifying an alternative output directory instead of the default <code>public</code>.</p>
 <h3 id="complete-syntax-2">Complete syntax</h3>
 <pre><code class="language-shell">$ scriggo build [-llms url] [-const name=value] [-o output] [dir]
@@ -263,6 +270,8 @@ identifier and <code>value</code> should be a string literal, a number literal, 
 <pre><code class="language-shell">$ scriggo build -llms https://docs.example.com/ src
 </code></pre>
 <pre><code class="language-shell">$ scriggo build -const 'version=1.12 title=&quot;The ancient art of tea&quot;'
+</code></pre>
+<pre><code class="language-shell">$ scriggo build -const version=1.12 -const published=true
 </code></pre>
 <pre><code class="language-shell">$ scriggo build -o ../public
 </code></pre>

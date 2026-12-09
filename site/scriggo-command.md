@@ -37,7 +37,7 @@ then test if `scriggo` can be executed:
 
 ```shell
 $ scriggo version
-scriggo version v0.61.1 (go1.26.1)
+scriggo version v0.62.1 (go1.27.4)
 ```
 
 If the `scriggo` command is not found, you should add the directory where the command has been installed to your `PATH`.
@@ -92,8 +92,9 @@ The `-o` flag writes the resulting code to the named output file or directory.
 The `-root` flag sets the root directory to named directory instead of the file's directory.
 
 The `-const` flag runs the template file with a global constant with the given name and value. name should be a Go
-identifier and value should be a string literal, a number literal, true or false. There can be multiple `name=value`
-pairs.
+identifier and value should be a string literal, a number literal, true or false. Multiple `name=value` pairs can be
+passed in a single `-const` flag, separated by spaces, or by repeating the `-const` flag. If the same name is given more
+than once, the last value is used.
 
 The `-format` flag forces render to use the named file format.
 
@@ -114,6 +115,10 @@ $ scriggo run index.html
 
 ```shell
 $ scriggo run -const 'version=1.12 title="The ancient art of tea"' index.md
+```
+
+```shell
+$ scriggo run -const version=1.12 -const published=true index.md
 ```
 
 ```shell
@@ -190,8 +195,9 @@ The `-http` flag configures the address the server listens on. At least one of t
     -http [host][:port]   listen address (default "localhost:8080")
 
 The `-const` flag serves the template with a global constant with the given name and value. `name` should be a Go
-identifier and `value` should be a string literal, a number literal, `true` or `false`. There can be multiple
-`name=value` pairs.
+identifier and `value` should be a string literal, a number literal, `true` or `false`. Multiple `name=value` pairs
+can be passed in a single `-const` flag, separated by spaces, or by repeating the `-const` flag. If the same name is
+given more than once, the last value is used.
 
 ### Examples
 
@@ -205,6 +211,10 @@ $ scriggo serve -http example.com:80
 
 ```shell
 $ scriggo serve -const 'version=1.12 title="The ancient art of tea"' -http example.com
+```
+
+```shell
+$ scriggo serve -const version=1.12 -const published=true
 ```
 
 ## Build a template
@@ -257,8 +267,9 @@ builds the template and also generates the Markdown files. In these files, relat
 absolute ones; for example, the URL `api/authentication.html` becomes `https://example.com/api/authentication.html`.
 
 The `-const` flag builds the template with a global constant with the given name and value. `name` should be a Go
-identifier and `value` should be a string literal, a number literal, `true` or `false`. There can be multiple
-`name=value` pairs.
+identifier and `value` should be a string literal, a number literal, `true` or `false`. Multiple `name=value` pairs
+can be passed in a single `-const` flag, separated by spaces, or by repeating the `-const` flag. If the same name is
+given more than once, the last value is used.
 
 The `-o` flag allows specifying an alternative output directory instead of the default `public`.
 
@@ -280,6 +291,10 @@ $ scriggo build -llms https://docs.example.com/ src
 
 ```shell
 $ scriggo build -const 'version=1.12 title="The ancient art of tea"'
+```
+
+```shell
+$ scriggo build -const version=1.12 -const published=true
 ```
 
 ```shell

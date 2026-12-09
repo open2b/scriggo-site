@@ -4,6 +4,65 @@
 
 # News
 
+## Released Scriggo v0.62.1
+December 9, 2026
+
+This release fixes a bug in the [Scriggo command](/scriggo-command): a constant passed with `-const name=true` was given
+the value `false` instead of `true`, and a constant with no value, as in `-const a=`, made the command panic. The help
+of the command now also says that the `-const` flag can be repeated.
+
+The Scriggo packages are unchanged: this release only concerns the `scriggo` command.
+
+The [complete and detailed changelog](https://github.com/open2b/scriggo/compare/v0.62.0...v0.62.1) is available on GitHub.
+
+## Released Scriggo v0.62.0
+November 25, 2026
+
+This release fixes several issues in the contextual autoescaping of templates that could allow cross-site scripting
+(XSS). Upgrading is recommended for all users who show untrusted values. These fixes make the template lexer stricter,
+so some templates may need to be updated.
+
+### Security
+
+In some cases, Scriggo escaped a value for a context different from the one in which the browser interpreted it,
+allowing an attacker-controlled value to execute JavaScript on the page. Versions up to and including v0.61.1 are
+affected. The fixes cover values shown in JavaScript template literals, regular expressions and comments, `script` and
+`style` elements whose type or boundaries were interpreted differently by Scriggo and browsers, statement branches,
+`macro`, `using` and `raw` bodies after which the context could be lost, and the `render` operator in tags, attribute
+values and strings.
+
+For more details, see the security advisory
+[GHSA-36mv-rmc7-qf5q](https://github.com/open2b/scriggo/security/advisories/GHSA-36mv-rmc7-qf5q).
+
+### Scriggo command
+
+* `IMPORT STANDARD LIBRARY` in a Scriggofile now also imports the new `crypto/mldsa` and `uuid` packages when the
+  Scriggo command is built with Go 1.27, as is the case with the released binaries.
+* A path after `AS` in a Scriggofile that conflicts with the Go standard library is now rejected.
+
+### Other fixes and improvements
+
+* Fixed a panic when the `type` attribute of a `script` or `style` element contained a show, statement or comment.
+* Fixed a panic when a compilation limit was exceeded in a rendered file or in a `using` statement.
+* New `ContextJSRegExp` and `ContextJSRegExpClass` contexts in the `ast` package.
+* See the [full list of changes](https://github.com/open2b/scriggo/compare/v0.61.1...v0.62.0).
+
+### Breaking changes
+
+Some templates that compiled with v0.61.1 are now rejected, for example when statement branches end in different
+contexts, when a `/` in JavaScript could be either a division or the start of a regular expression, or when JavaScript
+code reaches the end of a `script` element inside a string or comment. In Markdown, `script` and `style` elements in
+fenced code blocks are also rejected: write `&lt;script` in a `<code>` element, or use an indented code block.
+
+The way some values are rendered has also changed: for example, strings shown in JavaScript and JSON are escaped
+differently, and values shown in JavaScript template literals and regular expressions are now escaped as their content.
+
+The complete list of breaking changes is in the [release notes](https://github.com/open2b/scriggo/releases/tag/v0.62.0).
+
+### Go version
+
+The minimum required Go version is now Go 1.26, and the released Scriggo command binaries are built with Go 1.27.
+
 ## Released Scriggo v0.61.1
 March 13, 2026
 

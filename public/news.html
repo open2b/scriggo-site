@@ -18,7 +18,7 @@
 <body>
 <nav class="top">
     <a class="logo" href="/"><img src="/images/scriggo.svg" width="107" alt="Scriggo" title="Scriggo"></a>
-    <a class="version" href="https://github.com/open2b/scriggo/releases">v0.61.1</a>
+    <a class="version" href="https://github.com/open2b/scriggo/releases">v0.62.1</a>
     <ul>
         <li><a href="/news" class="selected">News</a></li>
         <li><a href="/what-is-scriggo">Documentation</a></li>
@@ -31,6 +31,50 @@
     <div class="wrap">
         <div class="content">
             <h1 id="news">News</h1>
+<h2 id="released-scriggo-v0621">Released Scriggo v0.62.1</h2>
+<p>December 9, 2026</p>
+<p>This release fixes a bug in the <a href="/scriggo-command">Scriggo command</a>: a constant passed with <code>-const name=true</code> was given
+the value <code>false</code> instead of <code>true</code>, and a constant with no value, as in <code>-const a=</code>, made the command panic. The help
+of the command now also says that the <code>-const</code> flag can be repeated.</p>
+<p>The Scriggo packages are unchanged: this release only concerns the <code>scriggo</code> command.</p>
+<p>The <a href="https://github.com/open2b/scriggo/compare/v0.62.0...v0.62.1">complete and detailed changelog</a> is available on GitHub.</p>
+<h2 id="released-scriggo-v0620">Released Scriggo v0.62.0</h2>
+<p>November 25, 2026</p>
+<p>This release fixes several issues in the contextual autoescaping of templates that could allow cross-site scripting
+(XSS). Upgrading is recommended for all users who show untrusted values. These fixes make the template lexer stricter,
+so some templates may need to be updated.</p>
+<h3 id="security">Security</h3>
+<p>In some cases, Scriggo escaped a value for a context different from the one in which the browser interpreted it,
+allowing an attacker-controlled value to execute JavaScript on the page. Versions up to and including v0.61.1 are
+affected. The fixes cover values shown in JavaScript template literals, regular expressions and comments, <code>script</code> and
+<code>style</code> elements whose type or boundaries were interpreted differently by Scriggo and browsers, statement branches,
+<code>macro</code>, <code>using</code> and <code>raw</code> bodies after which the context could be lost, and the <code>render</code> operator in tags, attribute
+values and strings.</p>
+<p>For more details, see the security advisory
+<a href="https://github.com/open2b/scriggo/security/advisories/GHSA-36mv-rmc7-qf5q">GHSA-36mv-rmc7-qf5q</a>.</p>
+<h3 id="scriggo-command">Scriggo command</h3>
+<ul>
+<li><code>IMPORT STANDARD LIBRARY</code> in a Scriggofile now also imports the new <code>crypto/mldsa</code> and <code>uuid</code> packages when the
+Scriggo command is built with Go 1.27, as is the case with the released binaries.</li>
+<li>A path after <code>AS</code> in a Scriggofile that conflicts with the Go standard library is now rejected.</li>
+</ul>
+<h3 id="other-fixes-and-improvements">Other fixes and improvements</h3>
+<ul>
+<li>Fixed a panic when the <code>type</code> attribute of a <code>script</code> or <code>style</code> element contained a show, statement or comment.</li>
+<li>Fixed a panic when a compilation limit was exceeded in a rendered file or in a <code>using</code> statement.</li>
+<li>New <code>ContextJSRegExp</code> and <code>ContextJSRegExpClass</code> contexts in the <code>ast</code> package.</li>
+<li>See the <a href="https://github.com/open2b/scriggo/compare/v0.61.1...v0.62.0">full list of changes</a>.</li>
+</ul>
+<h3 id="breaking-changes">Breaking changes</h3>
+<p>Some templates that compiled with v0.61.1 are now rejected, for example when statement branches end in different
+contexts, when a <code>/</code> in JavaScript could be either a division or the start of a regular expression, or when JavaScript
+code reaches the end of a <code>script</code> element inside a string or comment. In Markdown, <code>script</code> and <code>style</code> elements in
+fenced code blocks are also rejected: write <code>&amp;lt;script</code> in a <code>&lt;code&gt;</code> element, or use an indented code block.</p>
+<p>The way some values are rendered has also changed: for example, strings shown in JavaScript and JSON are escaped
+differently, and values shown in JavaScript template literals and regular expressions are now escaped as their content.</p>
+<p>The complete list of breaking changes is in the <a href="https://github.com/open2b/scriggo/releases/tag/v0.62.0">release notes</a>.</p>
+<h3 id="go-version">Go version</h3>
+<p>The minimum required Go version is now Go 1.26, and the released Scriggo command binaries are built with Go 1.27.</p>
 <h2 id="released-scriggo-v0611">Released Scriggo v0.61.1</h2>
 <p>March 13, 2026</p>
 <p>This release includes bug fixes, minor improvements, and dependency updates.</p>
@@ -38,7 +82,7 @@
 <h2 id="released-scriggo-v0610">Released Scriggo v0.61.0</h2>
 <p>March 4, 2026</p>
 <p>This release brings improvements and new features across several parts of Scriggo: the command-line tool gains new commands and flags, the template engine adds new builtins and API, and several bugs have been fixed.</p>
-<h3 id="scriggo-command">Scriggo command</h3>
+<h3 id="scriggo-command-1">Scriggo command</h3>
 <ul>
 <li>New <a href="/scriggo-command#build-a-template"><code>build</code> command</a> that compiles a template and writes the output to files. This makes it easy to deploy a site by uploading the generated files to a static file hosting platform — a simple and fast way to bring a website to production. The <code>build</code> command also accepts a <code>-llms</code> flag to generate LLM-friendly Markdown output.</li>
 <li>New <code>-http</code> flag for <code>scriggo serve</code> to specify the address to listen on.</li>
@@ -51,16 +95,16 @@
 <li>New <a href="https://pkg.go.dev/github.com/open2b/scriggo@v0.61.0#Template.Format"><code>Template.Format</code></a> method.</li>
 <li>New <a href="https://pkg.go.dev/github.com/open2b/scriggo@v0.61.0#BuildOptions">tree transformation APIs</a>: the transformations methods of the tree now allow transforming the syntax tree at different stages of the compilation pipeline — one before the expansion of imported and extended files, and one after. This gives greater flexibility and control over how the AST tree is transformed.</li>
 </ul>
-<h3 id="other-fixes-and-improvements">Other fixes and improvements</h3>
+<h3 id="other-fixes-and-improvements-1">Other fixes and improvements</h3>
 <ul>
 <li>Fixed the handling of <code>panic(nil)</code>.</li>
 <li>Various improvements and fixes to the template and the rest of Scriggo. See the <a href="https://github.com/open2b/scriggo/compare/v0.60.0...v0.61.0">full list of changes</a>.</li>
 </ul>
-<h3 id="breaking-changes">Breaking changes</h3>
+<h3 id="breaking-changes-1">Breaking changes</h3>
 <ul>
 <li><code>BuildOptions.TreeTransformer</code> has been renamed to <code>ExpandedTransformer</code> to better reflect when it is executed.</li>
 </ul>
-<h3 id="go-version">Go version</h3>
+<h3 id="go-version-1">Go version</h3>
 <p>The minimum required Go version is now <strong>Go 1.25</strong>, while the Scriggo command is compiled with <strong>Go 1.26</strong>.</p>
 <h2 id="released-scriggo-v0600">Released Scriggo v0.60.0</h2>
 <p>February 17, 2025</p>
@@ -342,7 +386,7 @@ env.Exit(2)
 env.Stop(scriggo.NewExitError(2, nil))
 </code></pre>
 <h3 id="add-the-unsafeconv-package-as-built-in-in-templates">Add the unsafeconv package as built-in in templates.</h3>
-<h3 id="other-fixes-and-improvements-1">Other fixes and improvements.</h3>
+<h3 id="other-fixes-and-improvements-2">Other fixes and improvements.</h3>
 
         </div>
     </div>

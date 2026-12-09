@@ -608,7 +608,19 @@ A _raw_ statement can have a string literal _tag_. As for struct tags, an empty 
 {% raw `lang:"javascript"` %} var a = 5; console.log(a); {% end %}
 
 {# an empty tag is equivalent to an absent tag #}
-{% raw "" %} <b! data {% end %}
+{% raw "" %} <b>{{ data }}</b> {% end %}
+```
+
+The content of a _raw_ statement is not parsed, but in files with format _HTML_, _Markdown_, _CSS_, _JS_ and _JSON_ it
+is scanned to determine the context in which it ends, so that the values shown after the _raw_ statement are escaped
+in the correct context. For this reason, the content must end in a context in which a _raw_ statement can start: for
+example, it cannot end inside a tag, an attribute value, a string or a comment. In _Markdown_ files, the content must
+also end in Markdown, so for example it cannot end inside a `script` or `style` element. In _Text_ files there are no
+restrictions.
+
+```
+{# error: the raw content ends inside an attribute value #}
+{% raw %}<a href="{% end raw %}{{ url }}">link</a>
 ```
 
 ## Template files
