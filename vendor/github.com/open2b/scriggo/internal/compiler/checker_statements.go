@@ -1366,12 +1366,12 @@ func (tc *typechecker) explodeUsingStatement(using *ast.Using, iteaIdent string)
 	switch typ := using.Type.(type) {
 	case *ast.Identifier:
 		itea = ast.NewCall(nil,
-			ast.NewFunc(nil, nil,
+			ast.NewFunc(using.Position, nil,
 				ast.NewFuncType(nil, true, nil, []*ast.Parameter{ast.NewParameter(nil, typ)}, false),
 				using.Body, false, using.Format),
 			nil, false)
 	case *ast.FuncType:
-		itea = ast.NewFunc(nil, nil, typ, using.Body, false, using.Format)
+		itea = ast.NewFunc(using.Position, nil, typ, using.Body, false, using.Format)
 	default:
 		panic(internalError("the parser should not allow this"))
 	}
@@ -1408,7 +1408,8 @@ func checkShow(t reflect.Type, ctx ast.Context) error {
 	switch ctx {
 	case ast.ContextText, ast.ContextTag, ast.ContextQuotedAttr, ast.ContextUnquotedAttr,
 		ast.ContextCSSString, ast.ContextJSString, ast.ContextJSONString,
-		ast.ContextTabCodeBlock, ast.ContextSpacesCodeBlock:
+		ast.ContextTabCodeBlock, ast.ContextSpacesCodeBlock,
+		ast.ContextJSRegExp, ast.ContextJSRegExpClass:
 		switch {
 		case kind == reflect.String:
 		case reflect.Bool <= kind && kind <= reflect.Complex128:

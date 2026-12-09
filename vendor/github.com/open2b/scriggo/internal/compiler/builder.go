@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"math"
 	"reflect"
+	"slices"
 	"strconv"
 
 	"github.com/open2b/scriggo/ast"
@@ -43,7 +44,11 @@ var emptyInterfaceType = reflect.TypeFor[any]()
 
 type label runtime.Addr
 
-// encodeRenderContext encodes a runtime.Context.
+// encodeRenderContext encodes a runtime.Context. The low four bits hold the
+// context, bit 7 reports whether the value is in a URL, and bit 6 whether
+// that URL is a set of URLs. All 16 values of the low four bits are used, so
+// a new context will also need bit 4 or 5, which are free. Keep
+// decodeRenderContext, here and in the runtime package, in sync.
 func encodeRenderContext(ctx ast.Context, inURL, isURLSet bool) runtime.Context {
 	c := runtime.Context(ctx)
 	if inURL {
@@ -291,8 +296,8 @@ func (fb *functionBuilder) declaredInCurrentScope(v string) (int8, bool) {
 
 // declaredInFunc reports whether v is a variable declared within a function.
 func (fb *functionBuilder) declaredInFunc(v string) bool {
-	for i := len(fb.scopes) - 1; i >= 0; i-- {
-		_, ok := fb.scopes[i][v]
+	for _, scope := range slices.Backward(fb.scopes) {
+		_, ok := scope[v]
 		if ok {
 			return true
 		}
@@ -302,8 +307,8 @@ func (fb *functionBuilder) declaredInFunc(v string) bool {
 
 // scopeLookup returns n's register.
 func (fb *functionBuilder) scopeLookup(n string) int8 {
-	for i := len(fb.scopes) - 1; i >= 0; i-- {
-		reg, ok := fb.scopes[i][n]
+	for _, scope := range slices.Backward(fb.scopes) {
+		reg, ok := scope[n]
 		if ok {
 			return reg
 		}
