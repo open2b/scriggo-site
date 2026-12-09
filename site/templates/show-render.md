@@ -52,16 +52,15 @@ Between `{%%` and `%%}` the show statement can be used as follows:
 
 The show statement shows a value based on its type and the current context:
 
-```scriggo
-{% var greeting = "hello" %}
+<pre><code class="language-scriggo">{% var greeting = &quot;hello&quot; %}
 
-<div>{{ greeting }}</div>
+&lt;div&gt;{{ greeting }}&lt;/div&gt;
 
-<script>
+&lt;script&gt;
   var a = {{ greeting }};
   var b = '{{ greeting }} world';
-</script>
-```
+&lt;/script&gt;
+</code></pre>
 <pre class="result">
 &lt;div&gt;hello&lt;/div&gt;
 
